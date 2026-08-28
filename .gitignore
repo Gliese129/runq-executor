@@ -1,0 +1,10 @@
+/.cache/
+/bin/
+/dist/
+/runqd
+*.db
+*.db-shm
+*.db-wal
+*.pid
+*.sock
+node_modules/

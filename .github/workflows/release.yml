@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        arch: [amd64, arm64]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Build Linux binary
+        env:
+          GOOS: linux
+          GOARCH: ${{ matrix.arch }}
+          CGO_ENABLED: '0'
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          mkdir -p dist/package
+          GOWORK=off go build -trimpath \
+            -ldflags "-s -w -X github.com/gliese129/runqd/internal/version.Version=${version} -X github.com/gliese129/runqd/internal/version.Commit=${GITHUB_SHA} -X github.com/gliese129/runqd/internal/version.Date=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            -o dist/package/runqd ./cmd/runqd
+          tar -C dist/package -czf "dist/runqd_linux_${GOARCH}.tar.gz" runqd
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runqd-linux-${{ matrix.arch }}
+          path: dist/runqd_linux_${{ matrix.arch }}.tar.gz
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: runqd-linux-*
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        working-directory: dist
+        run: sha256sum runqd_*.tar.gz > checksums.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/runqd_linux_amd64.tar.gz
+            dist/runqd_linux_arm64.tar.gz
+            dist/checksums.txt
