@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-repository="${RUNQD_REPOSITORY:-Gliese129/runqd}"
+repository="${RUNQD_REPOSITORY:-Gliese129/runq-executor}"
 version="${RUNQD_VERSION:-latest}"
 
 case "$(uname -s)" in

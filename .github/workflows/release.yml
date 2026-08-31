@@ -29,9 +29,12 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           mkdir -p dist/package
           GOWORK=off go build -trimpath \
-            -ldflags "-s -w -X github.com/gliese129/runqd/internal/version.Version=${version} -X github.com/gliese129/runqd/internal/version.Commit=${GITHUB_SHA} -X github.com/gliese129/runqd/internal/version.Date=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            -ldflags "-s -w -X github.com/gliese129/runq-executor/internal/version.Version=${version} -X github.com/gliese129/runq-executor/internal/version.Commit=${GITHUB_SHA} -X github.com/gliese129/runq-executor/internal/version.Date=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             -o dist/package/runqd ./cmd/runqd
           tar -C dist/package -czf "dist/runqd_linux_${GOARCH}.tar.gz" runqd
+      - name: Verify stamped version
+        if: matrix.arch == 'amd64'
+        run: test "$(dist/package/runqd version | awk '{print $2}')" = "${GITHUB_REF_NAME#v}"
       - uses: actions/upload-artifact@v4
         with:
           name: runqd-linux-${{ matrix.arch }}

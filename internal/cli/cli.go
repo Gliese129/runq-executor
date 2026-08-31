@@ -13,12 +13,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/gliese129/runqd/internal/api"
-	"github.com/gliese129/runqd/internal/daemon"
-	"github.com/gliese129/runqd/internal/model"
-	"github.com/gliese129/runqd/internal/paths"
-	"github.com/gliese129/runqd/internal/resource"
-	"github.com/gliese129/runqd/internal/version"
+	"github.com/gliese129/runq-executor/internal/api"
+	"github.com/gliese129/runq-executor/internal/daemon"
+	"github.com/gliese129/runq-executor/internal/model"
+	"github.com/gliese129/runq-executor/internal/paths"
+	"github.com/gliese129/runq-executor/internal/resource"
+	"github.com/gliese129/runq-executor/internal/version"
 )
 
 func Run(ctx context.Context, args []string, stdout, stderr io.Writer) error {

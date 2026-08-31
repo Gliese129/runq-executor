@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gliese129/runqd/internal/model"
+	"github.com/gliese129/runq-executor/internal/model"
 )
 
 func testStore(t *testing.T) *Store {

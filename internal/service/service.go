@@ -4,8 +4,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/gliese129/runqd/internal/model"
-	"github.com/gliese129/runqd/internal/resource"
+	"github.com/gliese129/runq-executor/internal/model"
+	"github.com/gliese129/runq-executor/internal/resource"
 )
 
 const ProtocolVersion = "1"

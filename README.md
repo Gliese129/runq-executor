@@ -1,6 +1,8 @@
-# runqd
+# runq-executor
 
-`runqd` is the standalone local execution daemon for runq-lab. It owns one
+`runq-executor` is the standalone machine-execution repository for runq-lab.
+Its shipped executable remains **`runqd`** so existing target configuration
+and service definitions keep working. The daemon owns one
 machine's execution attempts: durable admission, local queueing, GPU allocation,
 process supervision, cancellation, freeze/thaw control, and restart recovery.
 
@@ -8,9 +10,9 @@ It deliberately does not contain experiment planning, a dashboard, SDK code,
 SSH/HPC routing, scheduler templates, projects, preflight checks, or the
 runq-lab CLI. The Go module has no import dependency on `runq` or `runq-lab`.
 
-This is the independent runqd repository. It is not a shared package inside
-runq-lab. The repository boundary is the versioned Unix-socket protocol and
-the runqd CLI adapter.
+This is an independent repository, not a shared package inside runq-lab. The
+repository boundary is the versioned Unix-socket protocol and the `runqd` CLI
+adapter.
 
 ## Build and test
 
@@ -26,7 +28,7 @@ The release installer installs only this daemon and does not start or restart
 it:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Gliese129/runqd/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Gliese129/runq-executor/main/install.sh | sh
 ```
 
 Set `RUNQD_INSTALL_DIR` to choose the binary directory and `RUNQD_VERSION` to
@@ -114,18 +116,14 @@ or a bijection with implementation types.
 - Freeze/thaw reports success only after the process-group signal succeeds and
   durable state agrees. Failed signals leave the source state intact.
 
-## Publication gates
+## Release policy
 
-Before publishing a release:
+Before publishing a protocol-breaking release:
 
 - define the supported backward-compatibility window once more than protocol
   version 1 has shipped;
-- add the chosen license text;
 - verify signed/checksummed release artifacts in hosted CI.
 
-## License status
+## License
 
-The source repository README states `MIT`, but no tracked `LICENSE` file or
-authoritative license text was available to copy during extraction. This module
-therefore intentionally does not invent a license file. Add the copyright
-holder's chosen license text before publishing a release.
+[MIT](./LICENSE)

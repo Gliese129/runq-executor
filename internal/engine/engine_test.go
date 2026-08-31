@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gliese129/runqd/internal/model"
-	"github.com/gliese129/runqd/internal/resource"
-	storepkg "github.com/gliese129/runqd/internal/store"
+	"github.com/gliese129/runq-executor/internal/model"
+	"github.com/gliese129/runq-executor/internal/resource"
+	storepkg "github.com/gliese129/runq-executor/internal/store"
 )
 
 func testLogger() *slog.Logger { return slog.New(slog.NewTextHandler(io.Discard, nil)) }

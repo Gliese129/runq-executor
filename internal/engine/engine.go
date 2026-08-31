@@ -16,9 +16,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/gliese129/runqd/internal/model"
-	processctl "github.com/gliese129/runqd/internal/process"
-	"github.com/gliese129/runqd/internal/resource"
+	"github.com/gliese129/runq-executor/internal/model"
+	processctl "github.com/gliese129/runq-executor/internal/process"
+	"github.com/gliese129/runq-executor/internal/resource"
 )
 
 const diskFreeMargin = int64(1024 * 1024)

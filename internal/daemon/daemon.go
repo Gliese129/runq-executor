@@ -7,12 +7,12 @@ import (
 	"os"
 	"time"
 
-	"github.com/gliese129/runqd/internal/api"
-	"github.com/gliese129/runqd/internal/engine"
-	"github.com/gliese129/runqd/internal/paths"
-	"github.com/gliese129/runqd/internal/resource"
-	"github.com/gliese129/runqd/internal/service"
-	"github.com/gliese129/runqd/internal/store"
+	"github.com/gliese129/runq-executor/internal/api"
+	"github.com/gliese129/runq-executor/internal/engine"
+	"github.com/gliese129/runq-executor/internal/paths"
+	"github.com/gliese129/runq-executor/internal/resource"
+	"github.com/gliese129/runq-executor/internal/service"
+	"github.com/gliese129/runq-executor/internal/store"
 )
 
 type Daemon struct {

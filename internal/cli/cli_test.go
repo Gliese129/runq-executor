@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gliese129/runqd/internal/daemon"
-	"github.com/gliese129/runqd/internal/model"
-	"github.com/gliese129/runqd/internal/paths"
-	"github.com/gliese129/runqd/internal/resource"
+	"github.com/gliese129/runq-executor/internal/daemon"
+	"github.com/gliese129/runq-executor/internal/model"
+	"github.com/gliese129/runq-executor/internal/paths"
+	"github.com/gliese129/runq-executor/internal/resource"
 )
 
 func TestResolveAttemptIDUsesRunqSubmitHandle(t *testing.T) {

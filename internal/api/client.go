@@ -11,9 +11,9 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/gliese129/runqd/internal/model"
-	"github.com/gliese129/runqd/internal/resource"
-	"github.com/gliese129/runqd/internal/service"
+	"github.com/gliese129/runq-executor/internal/model"
+	"github.com/gliese129/runq-executor/internal/resource"
+	"github.com/gliese129/runq-executor/internal/service"
 )
 
 type Client struct {

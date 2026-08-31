@@ -1,4 +1,4 @@
-module github.com/gliese129/runqd
+module github.com/gliese129/runq-executor
 
 go 1.25.0
 

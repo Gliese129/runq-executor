@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/gliese129/runqd/internal/model"
+	"github.com/gliese129/runq-executor/internal/model"
 	_ "modernc.org/sqlite"
 )
 

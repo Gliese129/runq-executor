@@ -7,7 +7,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/gliese129/runqd/internal/cli"
+	"github.com/gliese129/runq-executor/internal/cli"
 )
 
 func main() {

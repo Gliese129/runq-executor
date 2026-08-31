@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/gliese129/runqd/internal/model"
-	"github.com/gliese129/runqd/internal/resource"
+	"github.com/gliese129/runq-executor/internal/model"
+	"github.com/gliese129/runq-executor/internal/resource"
 )
 
 type fakeLedger struct {
